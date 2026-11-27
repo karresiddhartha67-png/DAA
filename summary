@@ -1,3 +1,4 @@
+
 Practical 1
 
 Sorting Algorithms
@@ -79,3 +80,44 @@ SUMMARY:    DFS uses a stack and goes deep into one path before backtracking.
             BFS uses a queue and visits nodes level by level. Both use an adjacency list to store the graph and a visited set to avoid revisiting nodes.
 
 Conclusion: DFS is useful for path finding and exploring deep structures, while BFS is better for finding the shortest path in an unweighted graph. Both are simple and efficient for graph traversal.
+
+
+Practical 9: 
+
+Prim's Algorithm
+
+In this class we learned about Prim's Algorithm for finding the Minimum Spanning Tree (MST) of a graph.
+
+SUMMARY: Prim's algorithm starts from one vertex and grows the tree one edge at a time, always picking the cheapest edge that connects a visited vertex to an unvisited vertex. It uses a min-heap (priority queue) to pick the smallest edge, an adjacency list to store the graph, and a visited array to avoid forming cycles. Its time complexity is O(E log V).
+
+Conclusion: Prim's algorithm is a greedy algorithm that always gives a minimum spanning tree of a connected, weighted, undirected graph. It works best on dense graphs.
+
+Practical 10: 
+
+Kruskal's Algorithm
+
+In this class we learned about Kruskal's Algorithm for finding the Minimum Spanning Tree (MST) of a graph.
+
+SUMMARY: Kruskal's algorithm sorts all edges by weight and adds them one by one, skipping any edge that would form a cycle. It uses the Disjoint Set Union (Union-Find) data structure with path compression and union by rank to check quickly whether two vertices are already connected. Its time complexity is O(E log E), mostly from sorting.
+
+Conclusion: Kruskal's algorithm is a greedy, edge-based method that produces the same minimum total weight as Prim's. It works best on sparse graphs, and on a disconnected graph it gives a minimum spanning forest.
+
+Practical 11:
+
+Floyd-Warshall Algorithm
+
+In this class we learned about the Floyd-Warshall Algorithm for finding the shortest paths between all pairs of vertices.
+
+SUMMARY: Floyd-Warshall uses dynamic programming on a distance matrix. For every intermediate vertex k, it checks whether going from i to j through k is shorter than the current distance, and updates the matrix if so. A "next vertex" table is used to rebuild the actual path. It uses three nested loops, so the time complexity is O(V³) and the space is O(V²).
+
+Conclusion: Floyd-Warshall finds all-pairs shortest paths in one run, handles negative edge weights, and can detect negative cycles. It is simple to implement but suited only to small or medium graphs because of its cubic time.
+
+Practical 12:
+
+Travelling Salesman Problem (TSP)
+
+In this class we learned about the Travelling Salesman Problem, which asks for the shortest route that visits every city exactly once and returns to the starting city.
+
+SUMMARY: We implemented three approaches. Brute force tries every permutation of cities and takes O(n!) time. Held-Karp uses dynamic programming with bitmasks to find the exact answer in O(n² · 2ⁿ). The nearest neighbor heuristic always moves to the closest unvisited city and is fast but may not be optimal.
+
+Conclusion: TSP is an NP-hard problem. Held-Karp gives the exact solution for up to about 20 cities, while heuristics like nearest neighbor are used for larger inputs where a near-optimal answer is acceptable.
